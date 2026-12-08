@@ -133,7 +133,7 @@ function SourceEditor({ source, outputColumns, change, issues }: { source: Sourc
     </div>
     {source.kind === "database" ? <div className="ag-grid">
       <Field label="Connection" error={issueAt(issues, "source.connection")}><ConnectionSelect value={source.connection} kind="database" connections={connections} change={(connection) => change({ ...source, connection })} /></Field>
-      <Field label="Query" hint="One query that only reads, such as SELECT account, region FROM accounts WHERE plan = 'Enterprise'. Each row of the result is one row for the workflow." error={issueAt(issues, "source.query")} wide>
+      <Field label="Query" hint="One query that only reads, such as SELECT case_id, summary FROM cases WHERE status = 'Escalated'. Each row of the result is one row for the workflow." error={issueAt(issues, "source.query")} wide>
         <textarea className="ag-code-input" rows={4} spellCheck={false} value={source.query} onChange={(e) => change({ ...source, query: e.target.value })} placeholder="SELECT … FROM …" /></Field>
     </div> : source.kind === "sheet" ? <div className="ag-grid is-3">
       <Field label="Connection" error={issueAt(issues, "source.connection")}><ConnectionSelect value={source.connection} kind="sheets" connections={connections} change={(connection) => change({ ...source, connection })} /></Field>
