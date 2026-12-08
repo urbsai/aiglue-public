@@ -1,0 +1,140 @@
+/* Charts: one frame for every template. The data is the loud part; chrome stays quiet.
+   Dotted grids and connectors, a diagonal hatch for uncertainty and decreases, and a soft lift on key
+   markers are deliberate parts of the language. Plots draw at 1:1, so these font sizes are the real sizes. */
+.hc-figure{margin:0;padding:16px 18px 12px;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);color:var(--text-strong)}
+.hc-figure.is-rail{margin:14px 0 4px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.hc-head{display:flex;align-items:baseline;gap:8px;min-width:0}
+.hc-title{min-width:0;font-size:var(--fs-base);font-weight:600;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.is-rail .hc-title{font-size:var(--fs-sm)}
+.hc-unit{flex-shrink:0;max-width:45%;padding:1px 8px;border-radius:var(--radius-pill);background:var(--neutral-bg);color:var(--text-muted);font-size:var(--fs-xs);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Headline number: value first, then what it is, then how it moved. */
+.hc-headline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:10px}
+.hc-headline strong{font-size:var(--fs-2xl);font-weight:600;letter-spacing:-.3px;line-height:1.1;color:var(--result-accent-text,var(--text-strong))}
+.is-rail .hc-headline strong{font-size:var(--fs-xl)}
+.hc-headline>span:not(.hc-delta){font-size:var(--fs-sm);color:var(--text-muted)}
+.hc-delta{display:inline-flex;align-items:center;gap:3px;padding:2px 9px 2px 6px;border-radius:var(--radius-pill);background:var(--neutral-bg);color:var(--text);font-size:var(--fs-xs);font-weight:550;font-variant-numeric:tabular-nums}
+.hc-delta.is-up svg,.hc-pair-change.is-up svg{color:var(--success-fg)}
+.hc-delta.is-down svg,.hc-pair-change.is-down svg{color:var(--danger-fg)}
+
+.hc-summary{margin:10px 0 0;max-width:64ch;font-size:var(--fs-md);line-height:1.6;color:var(--text)}
+.is-rail .hc-summary{font-size:var(--fs-sm);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hc-plot{position:relative;margin-top:16px;min-width:0}
+.hc-plot svg{display:block;overflow:visible}
+.hc-source{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:var(--fs-xs);line-height:1.6;color:var(--text-muted);overflow-wrap:anywhere}
+.hc-details{margin-top:8px;font-size:var(--fs-xs);color:var(--text-muted)}
+.hc-details summary{width:max-content;cursor:pointer;color:var(--brand);font-weight:550}
+.hc-details dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:10px 0}
+.hc-details dt{font-weight:600;color:var(--text)}
+.hc-details dd{margin:0;overflow-wrap:anywhere}
+.hc-table{width:100%;margin-top:10px;border-collapse:collapse;font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
+.hc-table th,.hc-table td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}
+.hc-table thead th{font-weight:600;color:var(--text)}
+.hc-table th:first-child{text-align:left}
+.hc-table tbody th{font-weight:500;color:var(--text)}
+.hc-more{margin:8px 0 0;font-size:var(--fs-xs);color:var(--text-placeholder)}
+
+/* SVG marks. */
+.hc-plot text{font-family:inherit}
+.hc-tick{font-size:11px;fill:var(--text-muted);font-variant-numeric:tabular-nums}
+.hc-value{font-size:11px;font-weight:550;fill:var(--text);font-variant-numeric:tabular-nums}
+.hc-value.is-strong{font-size:12px;font-weight:650;fill:var(--text-strong)}
+.hc-grid{stroke:var(--line-2);stroke-width:1.2;stroke-dasharray:.1 4;stroke-linecap:round}
+.hc-baseline{stroke:var(--text-placeholder);stroke-width:1}
+.hc-zero{stroke:var(--text-muted);stroke-width:1.5}
+.hc-zero-label{font-size:11px;font-weight:600;fill:var(--text-muted)}
+.hc-guide{stroke:var(--result-accent);stroke-width:1;stroke-dasharray:2 3;opacity:.55}
+.hc-connector{stroke:var(--text-placeholder);stroke-width:1;stroke-dasharray:2 3}
+.hc-line{fill:none;stroke:var(--result-accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.hc-point{fill:var(--bg);stroke:var(--result-accent);stroke-width:1.5}
+.hc-end{fill:var(--result-accent);stroke:var(--bg);stroke-width:2}
+.hc-band{stroke:var(--result-accent);stroke-width:1.25}
+.hc-bound{font-size:11px;font-weight:550;fill:var(--text);font-variant-numeric:tabular-nums}
+.hc-estimate{fill:var(--bg);stroke:var(--result-accent);stroke-width:3}
+.hc-estimate-core{fill:var(--result-accent)}
+.hc-ring-mark{fill:var(--bg);stroke:var(--text-muted);stroke-width:2;stroke-dasharray:2.4 2}
+.hc-move{stroke:var(--text-muted);stroke-width:1.5;stroke-dasharray:2 3}
+.hc-arrowhead{fill:var(--text-muted)}
+.hc-gauge-track{fill:none;stroke:color-mix(in srgb,var(--result-accent) 16%,var(--bg));stroke-width:12;stroke-linecap:round}
+.hc-gauge-fill{fill:none;stroke:var(--result-accent);stroke-width:12;stroke-linecap:round}
+.hc-gauge-tick{fill:var(--text-placeholder)}
+.hc-gauge-value{font-size:30px;font-weight:650;letter-spacing:-.6px;fill:var(--text-strong)}
+.is-rail .hc-gauge-value{font-size:24px}
+.hc-gauge-unit{font-size:12px;fill:var(--text-muted)}
+
+/* Horizontal bars and dumbbell rows are HTML, so every label is real text at its real size. */
+.hc-hbars,.hc-pairs{--gap:12px;position:relative;display:grid;gap:10px;margin-top:18px}
+.hc-hbar,.hc-pair{display:grid;grid-template-columns:var(--label-w) minmax(0,1fr);align-items:center;gap:var(--gap);min-height:20px}
+.hc-pair{grid-template-columns:var(--label-w) minmax(0,1fr) 64px}
+.hc-hbar-label,.hc-pair-label{min-width:0;font-size:var(--fs-sm);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-hbar-scale{position:relative;height:16px;margin:0 var(--pad-r) 0 var(--pad-l)}
+.hc-hbar-scale i{position:absolute;top:0;bottom:0;border-radius:0 4px 4px 0;}
+.hc-hbar-scale i.is-negative{border-radius:4px 0 0 4px;background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--bg) 50%,transparent) 0 1.5px,transparent 1.5px 5px)!important}
+.hc-hbar-scale b{position:absolute;top:50%;transform:translateY(-50%);font-size:11px;font-weight:550;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hc-hbars-grid{position:absolute;top:0;bottom:24px;left:calc(var(--label-w) + var(--gap) + var(--pad-l));right:var(--pad-r);pointer-events:none}
+.hc-hbars-grid i{position:absolute;top:-6px;bottom:0;border-left:1.5px dotted var(--line-2)}
+.hc-hbars-grid i.is-zero{border-left:1px solid var(--text-placeholder)}
+.hc-hbars-axis,.hc-pairs-axis{position:relative;height:16px}
+.hc-hbars-axis{margin:0 var(--pad-r) 0 calc(var(--label-w) + var(--gap) + var(--pad-l))}
+.hc-pairs-axis{margin:0 calc(64px + var(--gap) + 8px) 0 calc(var(--label-w) + var(--gap) + 8px)}
+.hc-hbars-axis span,.hc-pairs-axis span{position:absolute;top:0;transform:translateX(-50%);font-size:11px;color:var(--text-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hc-pair-scale{position:relative;height:20px;margin:0 8px}
+.hc-pair-scale::before{content:"";position:absolute;top:50%;left:-8px;right:-8px;border-top:1.5px dotted var(--line-2)}
+.hc-pair-scale u{position:absolute;top:calc(50% - 2px);height:4px;border-radius:2px;background:color-mix(in srgb,var(--second) 30%,var(--line-2))}
+.hc-pair-scale b{position:absolute;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
+.hc-ring{width:12px;height:12px;background:var(--bg);border:2px solid var(--first)}
+.hc-dot{width:13px;height:13px;background:var(--second);box-shadow:0 0 0 2px var(--bg),0 1px 3px 1px #14171f2e}
+.hc-pair-change{display:inline-flex;align-items:center;justify-content:flex-end;gap:2px;font-size:11px;font-weight:600;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hc-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:var(--fs-xs);color:var(--text)}
+.hc-legend span{display:inline-flex;align-items:center;gap:6px}
+.hc-key-ring,.hc-key-dot{display:inline-block;flex-shrink:0;width:10px;height:10px;border-radius:50%}
+.hc-key-ring{border:2px solid var(--first,var(--text-muted));background:var(--bg)}
+.hc-key-dot{background:var(--second,var(--result-accent));box-shadow:0 1px 2px #14171f33}
+
+/* Expected vs observed. */
+.hc-expectation .hc-key-ring{border-style:dashed}
+.hc-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.hc-compare span{display:flex;align-items:center;gap:6px;font-size:var(--fs-xs);color:var(--text-muted)}
+.hc-compare strong{display:block;margin-top:2px;font-size:var(--fs-2xl);font-weight:650;letter-spacing:-.5px;color:var(--text-strong)}
+.hc-compare strong.is-observed{color:var(--result-accent-text,var(--text-strong))}
+.hc-compare small{font-size:var(--fs-sm);font-weight:450;color:var(--text-muted)}
+.hc-expectation figcaption{margin-top:12px;font-size:var(--fs-sm);color:var(--text)}
+
+@media(max-width:580px){.hc-figure{padding:14px 14px 10px}.hc-hbars,.hc-pairs{--gap:8px}}
+.hc-axis-break path{fill:none;stroke:var(--text-muted);stroke-width:1.5;stroke-linecap:round}
+.hc-axis-break{paint-order:stroke}
+/* In the narrow rail, labels sit on their own line so the bars and dumbbells keep the full width. */
+.is-rail .hc-hbars,.is-rail .hc-pairs{--label-w:0px!important;--gap:0px;gap:8px}
+.is-rail .hc-hbar,.is-rail .hc-pair{grid-template-columns:minmax(0,1fr);gap:3px}
+.is-rail .hc-pair{grid-template-columns:minmax(0,1fr) 58px;column-gap:6px}
+.is-rail .hc-pair-label{grid-column:1/-1}
+.is-rail .hc-pairs-axis{margin:0 calc(58px + 6px + 8px) 0 8px}
+.is-rail .hc-hbar-label,.is-rail .hc-pair-label{font-size:var(--fs-xs);color:var(--text-muted)}
+.is-rail .hc-hbars-grid,.is-rail .hc-hbars-axis{display:none}
+/* Hover and keyboard layer: one tab stop per chart, value-first tooltips, other marks dim while one is read. */
+.hc-plot.is-interactive,.hc-hbars[tabindex],.hc-pairs[tabindex]{outline:none;border-radius:var(--radius-sm);cursor:crosshair}
+.hc-hbars[tabindex],.hc-pairs[tabindex]{cursor:default}
+.hc-plot.is-interactive:focus-visible,.hc-hbars:focus-visible,.hc-pairs:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--brand)}
+.hc-tip{position:absolute;z-index:6;display:grid;gap:3px;min-width:116px;max-width:220px;padding:7px 9px 8px;background:var(--bg);border:1px solid var(--line-2);border-radius:var(--radius-md);box-shadow:var(--shadow-md);transform:translate(-50%,calc(-100% - 12px));pointer-events:none;animation:hc-tip-in 120ms ease-out}
+.hc-tip::after{content:"";position:absolute;left:var(--arrow,50%);bottom:-5px;width:8px;height:8px;background:var(--bg);border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2);transform:translateX(-50%) rotate(45deg)}
+.hc-tip.is-below{transform:translate(-50%,16px)}
+.hc-tip.is-below::after{top:-5px;bottom:auto;transform:translateX(-50%) rotate(225deg)}
+.hc-tip-title{font-size:var(--fs-xs);color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-tip-row{display:flex;align-items:baseline;gap:6px;min-width:0}
+.hc-tip-row i{flex-shrink:0;align-self:center;width:12px;height:3px;border-radius:2px}
+.hc-tip-row strong{font-size:var(--fs-md);font-weight:650;color:var(--text-strong);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hc-tip-row span{min-width:0;font-size:var(--fs-xs);color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes hc-tip-in{from{opacity:0}}
+.hc-crosshair{stroke:var(--text-muted);stroke-width:1;stroke-dasharray:3 3}
+.hc-hover-dot{fill:var(--bg);stroke:var(--result-accent);stroke-width:2.5;filter:drop-shadow(0 1px 2px #14171f40)}
+.hc-hover-ring{fill:none;stroke:var(--result-accent);stroke-width:1.5;stroke-opacity:.45}
+.hc-bar{transition:opacity 120ms}
+.hc-plot.has-active .hc-bar:not(.is-active){opacity:.4}
+.hc-hbar-scale i,.hc-pair-scale b,.hc-pair-scale u{transition:opacity 120ms}
+.hc-hbars.has-active .hc-hbar:not(.is-active) .hc-hbar-scale i,.hc-pairs.has-active .hc-pair:not(.is-active) .hc-pair-scale>*{opacity:.4}
+.hc-hbars.has-active .hc-hbar.is-active .hc-hbar-label,.hc-pairs.has-active .hc-pair.is-active .hc-pair-label{color:var(--text-strong);font-weight:550}
+.hc-hbar,.hc-pair{cursor:default}
+@media(prefers-reduced-motion:reduce){.hc-tip{animation:none}.hc-bar,.hc-hbar-scale i,.hc-pair-scale b,.hc-pair-scale u{transition:none}}
+
+.hc-marker line{stroke:var(--line-strong);stroke-dasharray:3 3}
+.hc-marker text{fill:var(--text-muted);font-size:11px;font-weight:500}

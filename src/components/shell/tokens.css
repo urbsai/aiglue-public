@@ -1,0 +1,140 @@
+/*
+ * aiglue design tokens: a strong blue leads, on clean white and near-black ink, with
+ * periwinkle tints; green, sunshine and coral carry status. Compact by default: 13px text, 28px controls.
+ * Text tokens meet WCAG AA (4.5:1) on the light surfaces. Plain CSS, so it carries into Dash unchanged.
+ * The <html> data-theme attribute is set before first paint (src/ui/theme.ts), so dark has no light flash.
+ */
+:root {
+  /* Surfaces: a soft tinted window frame, clean white content, periwinkle-blue tints */
+  --app-bg: #eceef3;              /* the window frame the sidebar sits on */
+  --bg: #ffffff;                  /* the page panel, dialogs, menus */
+  --surface: #fafafb;             /* row hover, quiet fills */
+  --surface-2: #f2f4f8;           /* chips, code, table heads */
+  --surface-3: #e8ecf4;           /* pressed */
+  --surface-tint: #f4f7ff;        /* blue-tinted selection */
+  --tile-bg: rgb(255 255 255 / 55%);
+  --tile-hover: rgb(255 255 255 / 85%);
+  --tile-active: var(--bg);
+  --sidebar-hover: var(--tile-hover);
+  --sidebar-active: var(--tile-active);
+
+  /* Lines */
+  --line: #e7e8eb;                /* hairlines between rows and sections */
+  --line-2: #dcdee3;              /* control borders */
+  --line-strong: #c9ccd3;
+  --line-blue: #cddbff;
+
+  /* Text: near-black ink, neutral greys */
+  --text-strong: #14171f;
+  --text: #393e48;
+  --text-muted: #5b616d;
+  --text-placeholder: #8d929b;    /* placeholders and decorative marks only, never content */
+
+  /* Brand blue */
+  --brand: #1a5ae6;
+  --brand-strong: #0e3fa8;
+  --brand-soft: #e5edff;
+  --brand-line: #b3cbff;
+  --accent: #236cff;
+  --accent-strong: #0f55e0;
+  --focus-ring: #236cff2e;
+  --button-bg: #1a5ae6;
+  --button-hover: #0e3fa8;
+
+  /* Supporting palette, for accents and data rather than body text */
+  --brand-navy: #0e1c38;
+  --brand-periwinkle: #bac7e3;
+
+  /* Status */
+  --neutral-fg: #5b616d; --neutral-bg: #f0f1f3; --neutral-line: #dcdee3;
+  --info-fg: #1a55d6;    --info-bg: #e8efff;    --info-line: #bcd0ff;
+  --success-fg: #17702f; --success-bg: #e7ffd1; --success-line: #b3ec82;
+  --warning-fg: #7d5a00; --warning-bg: #fdf4c8; --warning-line: #efd97a;
+  --danger-fg: #c22a1d;  --danger-bg: #ffebe8;  --danger-line: #ffc4bc;
+  --dot-done: #38d85e; --dot-running: var(--accent); --dot-failed: #ff4f3f; --dot-idle: #a3a8b1; --dot-paused: #e8c234;
+
+  /* Type: 13px is the body size; 11px is the floor */
+  --fs-xs: 11px; --fs-sm: 12px; --fs-md: 13px; --fs-base: 13px; --fs-lg: 14px; --fs-xl: 16px; --fs-2xl: 20px; --fs-3xl: 24px;
+
+  /* Shape and depth */
+  --radius-sm: 5px; --radius-md: 7px; --radius-lg: 10px; --radius-xl: 12px; --radius-pill: 999px;
+  --shadow-xs: 0 1px 1px #14171f0a;
+  --shadow-sm: 0 1px 2px #14171f0f;
+  --shadow-md: 0 6px 18px #14171f14, 0 0 0 1px #14171f0a;
+  --shadow-lg: 0 20px 60px #14171f29, 0 0 0 1px #14171f0d;
+  --backdrop: #0e1c3838;
+
+  /* Scrollbars */
+  --scrollbar: #c9ccd3;
+  --scrollbar-hover: #a3a8b1;
+
+  /* Older names still used by the charts and search */
+  --quiet: var(--text-muted);
+  --ink: var(--text-strong);
+  --edge: var(--line);
+  --tint-warm: #fff7e8;
+  --line-warm: #eddfc7;
+
+  color-scheme: light;
+}
+
+/* Dark: neutral greys like an editor's dark theme. Surfaces, lines and selections carry no blue; colour is kept
+   for the primary action, links, statuses and data. */
+:root[data-theme="dark"] {
+  --app-bg: #0f0f0f;
+  --bg: #181818;
+  --surface: #1d1d1d;
+  --surface-2: #232323;
+  --surface-3: #2c2c2c;
+  --surface-tint: #1d2333;
+  --tile-bg: rgb(255 255 255 / 5%);
+  --tile-hover: rgb(255 255 255 / 9%);
+  --tile-active: #262626;
+
+  --line: #2a2a2a;
+  --line-2: #363636;
+  --line-strong: #454545;
+  --line-blue: #363636;
+
+  --text-strong: #ededed;
+  --text: #cccccc;
+  --text-muted: #9b9b9b;
+  --text-placeholder: #6e6e6e;
+
+  --brand: #7ea3ff;
+  --brand-strong: #a9c1ff;
+  --brand-soft: #1d2640;
+  --brand-line: #2f4170;
+  --accent: #5b8cff;
+  --accent-strong: #8fb0ff;
+  --focus-ring: #5b8cff40;
+  --button-bg: #236cff;
+  --button-hover: #1a5ae6;
+
+  --brand-navy: #d4d4d4;
+  --brand-periwinkle: #4a4a4a;
+
+  --neutral-fg: #b8b8b8; --neutral-bg: #262626; --neutral-line: #383838;
+  --info-fg: #8fb0ff;    --info-bg: #16223d;    --info-line: #2b416f;
+  --success-fg: #7ee69a; --success-bg: #143320; --success-line: #245e36;
+  --warning-fg: #f0cf5a; --warning-bg: #2d2610; --warning-line: #5c4b16;
+  --danger-fg: #ff8a7e;  --danger-bg: #36181a;  --danger-line: #6b2b27;
+  --dot-done: #4ad46d; --dot-failed: #ff6a5c; --dot-idle: #6e6e6e;
+
+  --shadow-xs: 0 1px 1px #00000040;
+  --shadow-sm: 0 1px 2px #00000052;
+  --shadow-md: 0 6px 18px #00000066, 0 0 0 1px #ffffff0d;
+  --shadow-lg: 0 20px 60px #0000008c, 0 0 0 1px #ffffff12;
+  --backdrop: #00000080;
+
+  --scrollbar: #3a3a3a;
+  --scrollbar-hover: #555555;
+
+  --tint-warm: #261f17;
+  --line-warm: #4a3b29;
+
+  /* Chart text colours (light mode uses the fallbacks in charts/format.ts) */
+  --chart-ink-default: #8fb0ff; --chart-ink-favorable: #7ee69a; --chart-ink-unfavorable: #ff8a7e; --chart-ink-neutral: #b4bac5;
+
+  color-scheme: dark;
+}

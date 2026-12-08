@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--app-bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: var(--app-bg);
+  color: var(--text);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* Fields show focus with their own border and ring, so they never get a second outline. */
+:where(input, select, textarea):focus-visible { outline: none; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+input, textarea, select { font: inherit; }
+::selection { background: var(--brand-soft); color: var(--text-strong); }
+.tabular { font-variant-numeric: tabular-nums; }
